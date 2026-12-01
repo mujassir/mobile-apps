@@ -1,6 +1,10 @@
 # mobile-apps
 A parent repo (common ideas and improvements) for mobile apps repos
 
+## Guides
+
+- [App Store readiness guide for AI agents](APP_STORE_READINESS.md): how to get an app through App Review on the first pass, with the conventions these apps share and lessons from past reviews.
+
 ## App catalog
 
 Every mobile app, with where its code lives and where it stands. Facts come from each repo's `project.yml`, entitlements, `UpdateChecker.swift` and `docs/appstore` notes, as of **1 December 2026**. Anything not confirmed there is marked *unknown*.
