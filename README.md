@@ -1,2 +1,109 @@
 # mobile-apps
 A parent repo (common ideas and improvements) for mobile apps repos
+
+## App catalog
+
+Every mobile app, with where its code lives and where it stands. Facts come from each repo's `project.yml`, entitlements, `UpdateChecker.swift` and `docs/appstore` notes, as of **1 December 2026**. Anything not confirmed there is marked *unknown*.
+
+Versions are written `marketing (build)`. The repos keep work on `develop` and feature branches ahead of `main`, so the version on `main` is listed separately from the newest build.
+
+### Summary
+
+| App | Repo | Bundle ID | Newest build | On `main` | App Store status |
+|---|---|---|---|---|---|
+| [RunCheck](#runcheck) | [ios-fitness-app](https://github.com/mujassir/ios-fitness-app) | `com.mujassir.runcheck` | 1.3.0 (2), TestFlight | 1.2.0 (21) | 1.2.0 (21) waiting for review |
+| [Cassette](#cassette) | [ios-music-player](https://github.com/mujassir/ios-music-player) | `com.mujassir.Cassette` | 1.3.0 (3) | 1.2.0 (2) | *unknown* |
+| [Offload](#offload) | [ios-storage-manager](https://github.com/mujassir/ios-storage-manager) | `com.mujassir.offload` | 1.0.2 (1) | *unknown* | 1.0 (4) live; 1.0.1 (2) waiting for review |
+| [Cut & Weld](#cut--weld) | [video-editor](https://github.com/mujassir/video-editor) | `com.mujassir.cutnweld` | 1.1.0 (6), TestFlight | 1.1.0 (5) | *unknown* |
+| [Smart Clipboard](#smart-clipboard) | [ios-smart-clipboard](https://github.com/mujassir/ios-smart-clipboard) | `com.smartclipboard.mac` | 1.0 (1), local only | empty repo | Not submitted |
+
+### RunCheck
+
+| | |
+|---|---|
+| App Store name | RunCheck: Walk & Run Stats |
+| Repo | [mujassir/ios-fitness-app](https://github.com/mujassir/ios-fitness-app) (Xcode project and targets are still named Stride) |
+| Bundle ID | `com.mujassir.runcheck` |
+| App Store ID | 6838771772 |
+| Versions | 1.2.0 (21) on `main`, submitted for review 29 Nov 2026 (waiting for review, automatic release). 1.3.0 (2) uploaded to TestFlight 1 Dec 2026 (branch `cursor/improve-widgets-c5c3`) |
+| Platform | iOS, iPhone only |
+| Deployment target | iOS 18.0 |
+| Category | Health & Fitness (primary), Sports (secondary) |
+| Extensions | `RunCheckWidgets` WidgetKit extension (`com.mujassir.runcheck.widgets`) |
+| App Group | `group.com.mujassir.runcheck` |
+| Privacy | https://mujassir.com/runcheck/privacy |
+| Support | https://mujassir.com/runcheck/support |
+| Availability | Free; 147 countries or regions (not the EU or China mainland) |
+
+### Cassette
+
+| | |
+|---|---|
+| App Store name | Cassette: Offline Music Player |
+| Repo | [mujassir/ios-music-player](https://github.com/mujassir/ios-music-player) |
+| Bundle ID | `com.mujassir.Cassette` (the iOS and macOS apps share it) |
+| App Store ID | 6838230184 |
+| Versions | 1.2.0 (2) on `main`; 1.3.0 (3) on `develop` |
+| App Store status | *unknown* (release notes exist for 1.1, 1.2 and 1.3) |
+| Platform | iOS (iPhone and iPad) and macOS |
+| Deployment target | iOS 17.0, macOS 15.0 |
+| Extensions | `CassetteWidgets` (Now Playing widget, `com.mujassir.Cassette.widgets`); CarPlay; Siri and App Intents |
+| App Group | `group.com.mujassir.Cassette` |
+| Privacy | https://mujassir.com/cassette/privacy |
+| Support | https://mujassir.com/cassette/support |
+
+### Offload
+
+| | |
+|---|---|
+| App Store name | *unknown* (display name is Offload) |
+| Repo | [mujassir/ios-storage-manager](https://github.com/mujassir/ios-storage-manager) (project is named StorageManager) |
+| Bundle ID | `com.mujassir.offload` (set in the git-ignored `Secrets.xcconfig`; the committed default is a placeholder) |
+| App Store ID | 6838749858 · https://apps.apple.com/app/id6838749858 |
+| Versions | 1.0 (4) live since 1 Dec 2026. 1.0.1 (2) submitted for review 1 Dec 2026 (waiting for review). 1.0.2 (1) on `develop` |
+| Platform | iOS (iPhone and iPad) |
+| Deployment target | iOS 26.0 |
+| Extensions | File Provider (`.files`, shows moved videos in the Files app); Home Screen widget (`.widgets`) |
+| App Group | `group.com.mujassir.offload`; iCloud container `iCloud.com.mujassir.offload` |
+| Privacy | https://mujassir.com/offload/privacy/ |
+| Support | https://mujassir.com/offload/ (terms: https://mujassir.com/offload/terms/) |
+| Availability | 147 countries or regions |
+
+### Cut & Weld
+
+| | |
+|---|---|
+| App Store name | Cut & Weld: Video Editor |
+| Repo | [mujassir/video-editor](https://github.com/mujassir/video-editor) (project is named Cutline) |
+| Bundle ID | `com.mujassir.cutnweld` |
+| App Store ID | 6838707697 |
+| Versions | 1.1.0 (5) on `main`. 1.1.0 (6) uploaded to TestFlight 1 Dec 2026, to submit once the current version is approved |
+| App Store status | *unknown* (docs mention an App Review follow-up on the current version) |
+| Platform | iOS (iPhone and iPad); an Android port is in progress in `android/` |
+| Deployment target | iOS 26.0 |
+| Category | Photo & Video (primary), Entertainment (secondary) |
+| Extensions | None. The `EditorKit` framework holds the editing engine |
+| Privacy | https://mujassir.com/cutnweld/privacy |
+| Support | https://mujassir.com/cutnweld/support (terms: https://mujassir.com/cutnweld/terms) |
+| Availability | Free; 147 countries or regions (not the EU or China mainland) |
+
+### Smart Clipboard
+
+| | |
+|---|---|
+| Repo | [mujassir/ios-smart-clipboard](https://github.com/mujassir/ios-smart-clipboard) (empty on GitHub; the local code has no commits yet) |
+| Bundle ID | `com.smartclipboard.mac` |
+| Version | 1.0 (1) |
+| Platform | macOS only so far, despite the repo name |
+| Deployment target | macOS 14.0 |
+| App Store status | Not submitted; no App Store ID |
+| Privacy / Support | *unknown* |
+
+### Planned (no app code yet)
+
+| Repo | Notes |
+|---|---|
+| [receipt-vault](https://github.com/mujassir/receipt-vault) | iOS receipt and warranty vault. README only |
+| [demo-recorder](https://github.com/mujassir/demo-recorder) | Screen recorder. Feature spec and plan in `docs/` |
+| [four-in-row](https://github.com/mujassir/four-in-row) | Four-in-a-row game. README only |
+| [pang-bubble-game](https://github.com/mujassir/pang-bubble-game) | Bubble-splitting arcade game in Godot 4.3+. Target platforms and bundle ID *unknown* |
