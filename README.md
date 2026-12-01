@@ -21,6 +21,49 @@ Versions are written `marketing (build)`. The repos keep work on `develop` and f
 | [Cut & Weld](#cut--weld) | [video-editor](https://github.com/mujassir/video-editor) | `com.mujassir.cutnweld` | 1.1.0 (6), TestFlight | 1.1.0 (5) | *unknown* |
 | [Receipt Vault](#receipt-vault) | [receipt-vault](https://github.com/mujassir/receipt-vault) | `com.mujassir.receiptvault` | *unknown* | README only | *unknown* |
 
+### Common features
+
+Features every app should have, and where each one stands. Checked against each repo's `develop` branch on 1 December 2026. Receipt Vault has no app code yet, so it has none of them.
+
+| Feature | RunCheck | Cassette | Offload | Cut & Weld |
+|---|---|---|---|---|
+| [Appearance setting](#appearance-setting) | ✅ | ❌ | ✅ | ❌ (always dark) |
+| [Ask for review](#ask-for-review) | ✅ | ❌ | ✅ | ⚠️ custom pre-prompt |
+| [What's New screen](#whats-new-screen) | ✅ since 1.3.0 | ✅ since 1.3.0 | ✅ since 1.0.2 | ❌ |
+
+#### Appearance setting
+
+A System / Light / Dark choice in Settings, applied to the whole app.
+
+| App | Status |
+|---|---|
+| RunCheck | Implemented. You → Appearance (`AppAppearance` in `Stride/Models/AppSettings.swift`). Applied on the window rather than with `preferredColorScheme`, so sheets and alerts follow it too |
+| Cassette | Not implemented. Follows the system setting |
+| Offload | Implemented. Settings → Appearance (`AppAppearance` in `Services/Support/AppSettings.swift`), applied with `preferredColorScheme` in `RootView` |
+| Cut & Weld | Not implemented. The editor is always dark (`preferredColorScheme(.dark)` on each screen) |
+
+#### Ask for review
+
+Apple's own rating sheet (`AppStore.requestReview` / `\.requestReview`), shown after a moment of success. Shared rules: no custom "Enjoying the app?" alert before it (Guideline 5.6.1), at most once per app version, and never again once the person has sent feedback. iOS itself also limits the sheet to three times a year.
+
+| App | Status and conditions |
+|---|---|
+| RunCheck | Implemented (`Stride/Services/AppReviewPrompt.swift`). Opened on **more than 5 different days**, then either: a daily goal met on **2 days in a row** or on **4 of the past 7 days**, or stats **shared more than 5 times** |
+| Cassette | Not implemented |
+| Offload | Implemented (`ReviewPromptTracker`, asked from `App/RootView.swift`). Opened on **more than 5 different days** and **more than 5 successful cloud uploads**; asked right after an upload finishes (or on next launch if one was pending). Send Feedback in Settings stops future asks |
+| Cut & Weld | Implemented with a **custom pre-prompt** (`App/AppReviewPrompt.swift`, `ASK-1`…`ASK-4`). Opened on **more than 5 different days** and **more than 3 successful exports**; after an export it shows its own alert first: Rate opens the system sheet, Not really opens the support page and stops future asks. This alert is the review-gating pattern that Offload 1.0.1 removed under 5.6.1, so switch it to the system sheet only |
+
+#### What's New screen
+
+A one-time sheet the first time an updated version opens. New installs skip it.
+
+| App | Status |
+|---|---|
+| RunCheck | Implemented in 1.3.0 (`Stride/Views/WhatsNew.swift`). Shows features for versions listed in `releases`; remembers `whatsNew.lastSeenVersion` |
+| Cassette | Implemented in 1.3.0 (`MusicPlayer/WhatsNew.swift`). Same approach as RunCheck; shown before the update alert |
+| Offload | Implemented in 1.0.2 (`Features/WhatsNew/WhatsNewView.swift`). Bump `edition` to announce a release; can be reopened from Settings → What's New |
+| Cut & Weld | Not implemented. Release notes exist only for App Store Connect (`docs/appstore/metadata.md`) |
+
 ### RunCheck
 
 | | |
