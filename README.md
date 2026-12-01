@@ -15,7 +15,7 @@ Versions are written `marketing (build)`. The repos keep work on `develop` and f
 | [Cassette](#cassette) | [ios-music-player](https://github.com/mujassir/ios-music-player) | `com.mujassir.Cassette` | 1.3.0 (3) | 1.2.0 (2) | *unknown* |
 | [Offload](#offload) | [ios-storage-manager](https://github.com/mujassir/ios-storage-manager) | `com.mujassir.offload` | 1.0.2 (1) | *unknown* | 1.0 (4) live; 1.0.1 (2) waiting for review |
 | [Cut & Weld](#cut--weld) | [video-editor](https://github.com/mujassir/video-editor) | `com.mujassir.cutnweld` | 1.1.0 (6), TestFlight | 1.1.0 (5) | *unknown* |
-| [Smart Clipboard](#smart-clipboard) | [ios-smart-clipboard](https://github.com/mujassir/ios-smart-clipboard) | `com.smartclipboard.mac` | 1.0 (1), local only | empty repo | Not submitted |
+| [Receipt Vault](#receipt-vault) | [receipt-vault](https://github.com/mujassir/receipt-vault) | `com.mujassir.receiptvault` | *unknown* | README only | *unknown* |
 
 ### RunCheck
 
@@ -87,23 +87,26 @@ Versions are written `marketing (build)`. The repos keep work on `develop` and f
 | Support | https://mujassir.com/cutnweld/support (terms: https://mujassir.com/cutnweld/terms) |
 | Availability | Free; 147 countries or regions (not the EU or China mainland) |
 
-### Smart Clipboard
+### Receipt Vault
 
 | | |
 |---|---|
-| Repo | [mujassir/ios-smart-clipboard](https://github.com/mujassir/ios-smart-clipboard) (empty on GitHub; the local code has no commits yet) |
-| Bundle ID | `com.smartclipboard.mac` |
-| Version | 1.0 (1) |
-| Platform | macOS only so far, despite the repo name |
-| Deployment target | macOS 14.0 |
-| App Store status | Not submitted; no App Store ID |
+| App Store name | Receipt Vault: Keep it Safe |
+| Repo | [mujassir/receipt-vault](https://github.com/mujassir/receipt-vault) (README only on GitHub so far) |
+| Bundle ID | `com.mujassir.receiptvault` |
+| What it does | Privacy-first iOS app to store and organize receipts, purchases and warranties |
+| App Store ID | *unknown* |
+| Version | *unknown* |
+| App Store status | *unknown* |
+| Platform | iOS |
+| Deployment target | *unknown* |
+| Extensions | *unknown* |
 | Privacy / Support | *unknown* |
 
 ### Planned (no app code yet)
 
 | Repo | Notes |
 |---|---|
-| [receipt-vault](https://github.com/mujassir/receipt-vault) | iOS receipt and warranty vault. README only |
 | [demo-recorder](https://github.com/mujassir/demo-recorder) | Screen recorder. Feature spec and plan in `docs/` |
 | [four-in-row](https://github.com/mujassir/four-in-row) | Four-in-a-row game. README only |
 | [pang-bubble-game](https://github.com/mujassir/pang-bubble-game) | Bubble-splitting arcade game in Godot 4.3+. Target platforms and bundle ID *unknown* |
