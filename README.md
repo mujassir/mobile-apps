@@ -18,7 +18,7 @@ Versions are written `marketing (build)`. The repos keep work on `develop` and f
 | [RunCheck](#runcheck) | [mujassir.com/runcheck](https://mujassir.com/runcheck/) | [ios-fitness-app](https://github.com/mujassir/ios-fitness-app) | `com.mujassir.runcheck` | 1.3.0 (2), TestFlight | 1.2.0 (21) | 1.2.0 (21) waiting for review |
 | [Cassette](#cassette) | [mujassir.com/cassette](https://mujassir.com/cassette/) | [ios-music-player](https://github.com/mujassir/ios-music-player) | `com.mujassir.Cassette` | 1.3.0 (3) | 1.2.0 (2) | *unknown* |
 | [Offload](#offload) | [mujassir.com/offload](https://mujassir.com/offload/) | [ios-storage-manager](https://github.com/mujassir/ios-storage-manager) | `com.mujassir.offload` | 1.0.2 (1) | *unknown* | 1.0 (4) live; 1.0.1 (2) waiting for review |
-| [Cut & Weld](#cut--weld) | [mujassir.com/cutnweld](https://mujassir.com/cutnweld/) | [video-editor](https://github.com/mujassir/video-editor) | `com.mujassir.cutnweld` | 1.1.0 (6), TestFlight | 1.1.0 (5) | *unknown* |
+| [Cut & Weld](#cut--weld) | [mujassir.com/cutnweld](https://mujassir.com/cutnweld/) | [video-editor](https://github.com/mujassir/video-editor) | `com.mujassir.cutnweld` | 1.1.0 (7), TestFlight | 1.1.0 (5) | *unknown* |
 | [Receipt Vault](#receipt-vault) | *none yet* | [receipt-vault](https://github.com/mujassir/receipt-vault) | `com.mujassir.receiptvault` | *unknown* | README only | *unknown* |
 
 ### Common features
@@ -29,7 +29,7 @@ Features every app should have, and where each one stands. Checked against each 
 |---|---|---|---|---|
 | [Appearance setting](#appearance-setting) | ✅ | ❌ | ✅ | ❌ (always dark) |
 | [Ask for review](#ask-for-review) | ✅ | ❌ | ✅ | ✅ |
-| [What's New screen](#whats-new-screen) | ✅ since 1.3.0 | ✅ since 1.3.0 | ✅ since 1.0.2 | ✅ in 1.1.0, next build |
+| [What's New screen](#whats-new-screen) | ✅ since 1.3.0 | ✅ since 1.3.0 | ✅ since 1.0.2 | ✅ since 1.1.0 (7) |
 
 #### Appearance setting
 
@@ -51,7 +51,7 @@ Apple's own rating sheet (`AppStore.requestReview` / `\.requestReview`), shown a
 | RunCheck | Implemented (`Stride/Services/AppReviewPrompt.swift`). Opened on **more than 5 different days**, then either: a daily goal met on **2 days in a row** or on **4 of the past 7 days**, or stats **shared more than 5 times** |
 | Cassette | Not implemented |
 | Offload | Implemented (`ReviewPromptTracker`, asked from `App/RootView.swift`). Opened on **more than 5 different days** and **more than 5 successful cloud uploads**; asked right after an upload finishes (or on next launch if one was pending). Send Feedback in Settings stops future asks |
-| Cut & Weld | Implemented (`App/AppReviewPrompt.swift`, `ASK-1`…`ASK-5`). Opened on **more than 5 different days** and **more than 3 successful exports**; asked right after an export finishes, or once the share sheet closes after "Export & Share". The custom "Enjoying Cut & Weld?" alert in TestFlight 1.1.0 (6) was removed on `develop` for the next build |
+| Cut & Weld | Implemented (`App/AppReviewPrompt.swift`, `ASK-1`…`ASK-5`). Opened on **more than 5 different days** and **more than 3 successful exports**; asked right after an export finishes, or once the share sheet closes after "Export & Share". The custom "Enjoying Cut & Weld?" alert in TestFlight 1.1.0 (6) was removed in 1.1.0 (7) |
 
 #### What's New screen
 
@@ -62,7 +62,7 @@ A one-time sheet the first time an updated version opens. New installs skip it.
 | RunCheck | Implemented in 1.3.0 (`Stride/Views/WhatsNew.swift`). Shows features for versions listed in `releases`; remembers `whatsNew.lastSeenVersion` |
 | Cassette | Implemented in 1.3.0 (`MusicPlayer/WhatsNew.swift`). Same approach as RunCheck; shown before the update alert |
 | Offload | Implemented in 1.0.2 (`Features/WhatsNew/WhatsNewView.swift`). Bump `edition` to announce a release; can be reopened from Settings → What's New |
-| Cut & Weld | Implemented on `develop` for the next 1.1.0 build (`EditorKit/WhatsNew.swift`, sheet in `App/WhatsNewView.swift`, `WHN-1`…`WHN-5`). Same approach as RunCheck; shown before the update alert. Earlier versions are detected by an existing project or an earlier update check |
+| Cut & Weld | Implemented in 1.1.0 (7) (`EditorKit/WhatsNew.swift`, sheet in `App/WhatsNewView.swift`, `WHN-1`…`WHN-5`). Same approach as RunCheck; shown before the update alert. Earlier versions are detected by an existing project or an earlier update check |
 
 ### RunCheck
 
@@ -128,7 +128,7 @@ A one-time sheet the first time an updated version opens. New installs skip it.
 | Website | https://mujassir.com/cutnweld/ |
 | Bundle ID | `com.mujassir.cutnweld` |
 | App Store ID | 6838707697 |
-| Versions | 1.1.0 (5) on `main`. 1.1.0 (6) uploaded to TestFlight 1 Dec 2026, to submit once the current version is approved |
+| Versions | 1.1.0 (5) on `main`. 1.1.0 (7) uploaded to TestFlight 1 Dec 2026 from `develop`, to submit once the current version is approved (replaces 1.1.0 (6)) |
 | App Store status | *unknown* (docs mention an App Review follow-up on the current version) |
 | Platform | iOS (iPhone and iPad); an Android port is in progress in `android/` |
 | Deployment target | iOS 26.0 |
