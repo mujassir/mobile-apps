@@ -1,0 +1,14 @@
+{
+  "name": "catalogue-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Keeps mujassir.com/apps-catalogue in sync with GitHub: refreshes apps.json and issues-snapshot.json and pushes them when they change.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/index.js",
+    "sync:once": "node src/index.js --once",
+    "dry-run": "DRY_RUN=true node src/index.js --once",
+    "test": "node --test test/*.test.js"
+  }
+}

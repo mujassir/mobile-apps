@@ -1,0 +1,16 @@
+{
+  "site": {
+    "repo": "mujassir/mujassir",
+    "branch": "main",
+    "dataPath": "docs/apps-catalogue/data"
+  },
+  "intervalMinutes": 60,
+  "discover": {
+    "owner": "mujassir",
+    "topic": "mobile-app"
+  },
+  "versionBranches": ["develop", "main"],
+  "branchOverrides": {},
+  "excludeRepos": [],
+  "includePrivateIssues": []
+}

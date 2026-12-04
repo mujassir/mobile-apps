@@ -4,6 +4,7 @@ A parent repo (common ideas and improvements) for mobile apps repos
 ## Guides
 
 - [App Store readiness guide for AI agents](APP_STORE_READINESS.md): how to get an app through App Review on the first pass, with the conventions these apps share and lessons from past reviews.
+- [catalogue-sync](catalogue-sync/README.md): a Docker service that keeps [mujassir.com/apps-catalogue](https://mujassir.com/apps-catalogue/) in sync with GitHub every hour, on its own.
 
 ## App catalog
 
