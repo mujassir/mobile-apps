@@ -5,7 +5,7 @@ import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync, execFile } from "node:child_process";
+import { execFileSync, execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 
@@ -116,4 +116,36 @@ test("a site branch that does not exist yet is started from the base branch", as
   await runOnce({ CONFIG_FILE: cfgFile, SITE_BRANCH: "sync-test", DATA_DIR: path.join(tmp, "data2") });
   assert.equal(commits(), mainCount, "main untouched");
   assert.equal(Number(git(bare, "rev-list", "--count", "sync-test")), mainCount + 1);
+});
+
+test("dashboard: page, status with history, manual sync, cross-origin sync refused", async () => {
+  const port = 18000 + Math.floor(Math.random() * 1000);
+  const base = `http://127.0.0.1:${port}`;
+  const svc = spawn("node", ["src/index.js"], { cwd: root, stdio: "ignore", env: { ...process.env, GITHUB_TOKEN: "test-token-123", GITHUB_API_URL: apiUrl,
+    SITE_GIT_URL: bare, DATA_DIR: path.join(tmp, "data3"), CONFIG_FILE: path.join(tmp, "config.json"), PORT: String(port), DRY_RUN: "", SITE_BRANCH: "" } });
+  try {
+    const status = async () => (await fetch(`${base}/status`)).json();
+    let st;
+    for (let i = 0; i < 100; i++) {
+      try { st = await status(); if (st.history.length && !st.running) break; } catch { /* not up yet */ }
+      await new Promise(r => setTimeout(r, 100));
+    }
+    assert.equal(st.history[0].trigger, "schedule");
+    assert.ok(st.healthy);
+    assert.deepEqual(st.repos.map(r => r.repo), ["o/app", "o/secret"]);
+    assert.equal(st.repos.find(r => r.repo === "o/secret").published, false);
+
+    const html = await (await fetch(`${base}/`)).text();
+    assert.match(html, /<title>Catalogue Sync<\/title>/);
+    assert.equal((await fetch(`${base}/health`)).status, 200);
+    assert.ok(Array.isArray(await (await fetch(`${base}/logs`)).json()));
+
+    const refused = await fetch(`${base}/sync`, { method: "POST", headers: { Origin: "https://elsewhere.example" } });
+    assert.equal(refused.status, 403);
+    assert.equal((await fetch(`${base}/sync`, { method: "POST" })).status, 202);
+    for (let i = 0; i < 100 && (st = await status()).history.length < 2; i++) await new Promise(r => setTimeout(r, 100));
+    assert.equal(st.history[0].trigger, "manual");
+  } finally {
+    svc.kill();
+  }
 });

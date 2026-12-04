@@ -93,10 +93,21 @@ It syncs at start and then every hour, and restarts with Docker (`restart: unles
 
 ## Day to day
 
+Open **http://localhost:8787/** for the dashboard. It refreshes every 5 seconds and shows:
+
+- health, last successful sync, next sync, and the last commit pushed to the site;
+- every repo from the last run, with its newest version, version on the default branch, open and total issues, milestones, last push and latest release (a repo that failed shows its error);
+- the last 100 runs, with their trigger (schedule or manual), result, what changed and how many GitHub calls they made;
+- the live log;
+- a **Sync now** button, and links to the catalogue and the site repo.
+
+The same information is available from a terminal:
+
 | To | Run |
 |---|---|
 | Watch the log | `docker compose logs -f` |
-| See the last run | `curl localhost:8787/status` |
+| See everything on the dashboard as JSON | `curl localhost:8787/status` |
+| Recent log lines | `curl localhost:8787/logs` |
 | Sync now | `curl -X POST localhost:8787/sync` |
 | Check health | `docker inspect --format '{{.State.Health.Status}}' catalogue-sync` |
 | Apply a `config.json` change | `docker compose restart` |
@@ -126,6 +137,7 @@ The tests cover the merge rules and run the whole sync against a fake GitHub API
 | File | Role |
 |---|---|
 | `src/index.js` | Scheduler, one sync run, status server |
+| `src/ui.js` | The dashboard page |
 | `src/github.js` | GitHub REST client: pagination, ETag cache, rate-limit waits |
 | `src/collect.js` | Reads one repo |
 | `src/build.js` | Merge rules and file formats (no I/O) |

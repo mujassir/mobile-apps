@@ -2,14 +2,18 @@
   "site": {
     "repo": "mujassir/mujassir",
     "branch": "main",
-    "dataPath": "docs/apps-catalogue/data"
+    "dataPath": "docs/apps-catalogue/data",
+    "url": "https://mujassir.com/apps-catalogue/"
   },
   "intervalMinutes": 60,
   "discover": {
     "owner": "mujassir",
     "topic": "mobile-app"
   },
-  "versionBranches": ["develop", "main"],
+  "versionBranches": [
+    "develop",
+    "main"
+  ],
   "branchOverrides": {},
   "excludeRepos": [],
   "includePrivateIssues": []
