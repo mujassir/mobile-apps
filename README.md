@@ -16,7 +16,7 @@ Versions are written `marketing (build)`. The repos keep work on `develop` and f
 
 | App | Website | Repo | Bundle ID | Newest build | On `main` | App Store status |
 |---|---|---|---|---|---|---|
-| [RunCheck](#runcheck) | [mujassir.com/runcheck](https://mujassir.com/runcheck/) | [ios-fitness-app](https://github.com/mujassir/ios-fitness-app) | `com.mujassir.runcheck` | 1.3.0 (2), TestFlight | 1.2.0 (21) | 1.2.0 (21) waiting for review |
+| [RunCheck](#runcheck) | [mujassir.com/runcheck](https://mujassir.com/runcheck/) | [ios-fitness-app](https://github.com/mujassir/ios-fitness-app) | `com.mujassir.runcheck` | 1.3.0 (3) | 1.3.0 (3) | 1.3.0 live |
 | [Cassette](#cassette) | [mujassir.com/cassette](https://mujassir.com/cassette/) | [ios-music-player](https://github.com/mujassir/ios-music-player) | `com.mujassir.Cassette` | 1.3.0 (3) | 1.2.0 (2) | *unknown* |
 | [Offload](#offload) | [mujassir.com/offload](https://mujassir.com/offload/) | [ios-storage-manager](https://github.com/mujassir/ios-storage-manager) | `com.mujassir.offload` | 1.0.2 (1) | *unknown* | 1.0 (4) live; 1.0.1 (2) waiting for review |
 | [Cut & Weld](#cut--weld) | [mujassir.com/cutnweld](https://mujassir.com/cutnweld/) | [video-editor](https://github.com/mujassir/video-editor) | `com.mujassir.cutnweld` | 1.1.0 (7), TestFlight | 1.1.0 (5) | *unknown* |
@@ -74,7 +74,7 @@ A one-time sheet the first time an updated version opens. New installs skip it.
 | Website | https://mujassir.com/runcheck/ |
 | Bundle ID | `com.mujassir.runcheck` |
 | App Store ID | 6838771772 |
-| Versions | 1.2.0 (21) on `main`, submitted for review 29 Nov 2026 (waiting for review, automatic release). 1.3.0 (2) uploaded to TestFlight 1 Dec 2026 (branch `cursor/improve-widgets-c5c3`) |
+| Versions | 1.3.0 live on the App Store (confirmed 4 Dec 2026). 1.3.0 (3) on `main` and `develop`. 1.2.0 (21) was submitted 29 Nov 2026; 1.3.0 (2) was uploaded to TestFlight 1 Dec 2026 |
 | Platform | iOS, iPhone only |
 | Deployment target | iOS 18.0 |
 | Category | Health & Fitness (primary), Sports (secondary) |
