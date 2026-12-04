@@ -138,3 +138,6 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
 .tooltip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface-1); color: var(--text-primary);
   border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
 .banner { padding: 10px 14px; border-radius: 8px; background: var(--surface-2); margin-bottom: 16px; font-size: 13px; }
+
+/* public, read-only mode: hide editing controls */
+.readonly [data-act], .readonly label.btn, .readonly .edit-only { display: none !important; }

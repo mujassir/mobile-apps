@@ -223,7 +223,7 @@
           <button class="btn danger" data-act="reset">Reset to seed</button>
         </div>
       </div>
-      <p class="muted">App Store and TestFlight details are entered by hand (no App Store Connect integration yet). Changes are saved in this browser; use Export to keep them in <code>dashboard/data/apps.json</code>.</p>
+      <p class="muted edit-only">App Store and TestFlight details are entered by hand (no App Store Connect integration yet). Changes are saved in this browser; use Export to keep them in <code>dashboard/data/apps.json</code>.</p>
 
       <div class="panel" style="overflow-x:auto">
         <table>
@@ -457,6 +457,9 @@
   }
 
   async function init() {
+    // Editing is on locally; on the public site add ?edit to the URL to enable it.
+    const editable = ["localhost", "127.0.0.1", ""].includes(location.hostname) || new URLSearchParams(location.search).has("edit");
+    document.body.classList.toggle("readonly", !editable);
     initTheme(); initTooltip();
     document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
     document.addEventListener("click", onAction);

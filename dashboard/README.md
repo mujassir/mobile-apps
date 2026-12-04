@@ -15,6 +15,10 @@ python3 -m http.server 8000 --directory dashboard
 
 Then open http://localhost:8000.
 
+## Live site
+
+Published at https://mujassir.com/apps-catalogue/ from `docs/apps-catalogue/` in [mujassir/mujassir](https://github.com/mujassir/mujassir) (GitHub Pages). The public page is read-only; add `?edit` to the URL to show the editing controls (edits still stay in your own browser). To update the site, copy this folder's `index.html`, `app.js`, `styles.css` and `data/` there.
+
 ## Data
 
 | File | What it holds |
