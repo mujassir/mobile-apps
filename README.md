@@ -3,6 +3,7 @@ A parent repo (common ideas and improvements) for mobile apps repos
 
 ## Guides
 
+- [Mobile Apps dashboard](dashboard/README.md): a small web app listing every app with its App Store and TestFlight versions, and a GitHub issues dashboard (planned, backlog, release plan).
 - [App Store readiness guide for AI agents](APP_STORE_READINESS.md): how to get an app through App Review on the first pass, with the conventions these apps share and lessons from past reviews.
 
 ## App catalog
